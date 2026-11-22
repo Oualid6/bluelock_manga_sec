@@ -1,4 +1,4 @@
-import { Chapter, Character } from "./types";
+import type { Chapter, Character } from "./types.ts";
 
 // Generate integer chapters 1-365
 const integerChapters: Chapter[] = Array.from({ length: 365 }, (_, i) => {
@@ -79,13 +79,15 @@ const chapter369: Chapter = {
   pagesFr: [],
 };
 
-// Chapter 370 — Coming Soon (no pages yet)
+// Chapter 370 — Available (10 pages from MangaFreak, released 2026-11-20)
 const chapter370: Chapter = {
   id: '370',
   number: 370,
   title: 'Blue Lock Chapter 370',
-  releaseDate: '2026-11-24T00:00:00.000Z',
-  pages: [],
+  releaseDate: '2026-11-20T00:00:00.000Z',
+  pages: Array.from({ length: 10 }, (_, p) =>
+    `https://images.mangafreak.me/mangas/blue_lock/blue_lock_370/blue_lock_370_${p + 1}.jpg`
+  ),
   pagesEs: [],
   pagesFr: [],
 };
@@ -95,6 +97,17 @@ const chapter371: Chapter = {
   id: '371',
   number: 371,
   title: 'Blue Lock Chapter 371',
+  releaseDate: '2026-11-27T00:00:00.000Z',
+  pages: [],
+  pagesEs: [],
+  pagesFr: [],
+};
+
+// Chapter 372 — Coming Soon (no pages yet)
+const chapter372: Chapter = {
+  id: '372',
+  number: 372,
+  title: 'Blue Lock Chapter 372',
   releaseDate: '',
   pages: [],
   pagesEs: [],
@@ -127,7 +140,7 @@ const chapter364_2: Chapter = {
   pagesFr: []
 };
 
-export const MOCK_CHAPTERS: Chapter[] = [...integerChapters, chapter346_2, chapter364_2, chapter366, chapter367, chapter368, chapter369, chapter370, chapter371]
+export const MOCK_CHAPTERS: Chapter[] = [...integerChapters, chapter346_2, chapter364_2, chapter366, chapter367, chapter368, chapter369, chapter370, chapter371, chapter372]
   .sort((a, b) => b.number - a.number); // Latest chapters first
 
 export const CHARACTERS: Character[] = [

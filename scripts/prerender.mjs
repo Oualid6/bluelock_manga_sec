@@ -38,9 +38,10 @@ function esc(str) {
 
 // Generate chapter numbers list for rendering
 function getChaptersForLang(lang) {
-  const max = lang === 'fr' ? 342 : (lang === 'es' ? 345 : 371);
+  const max = lang === 'fr' ? 342 : (lang === 'es' ? 345 : 372);
   const list = [];
   if (lang === 'en') {
+    list.push({ number: 372, title: 'Blue Lock Chapter 372' });
     list.push({ number: 371, title: 'Blue Lock Chapter 371' });
     list.push({ number: 370, title: 'Blue Lock Chapter 370' });
     list.push({ number: 369, title: 'Blue Lock Chapter 369: Resonance' });
