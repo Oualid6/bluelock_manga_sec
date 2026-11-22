@@ -8,6 +8,10 @@
   Content-Type: application/xml; charset=UTF-8
   Cache-Control: public, max-age=0, must-revalidate
 
+/sitemap.css
+  Content-Type: text/css; charset=UTF-8
+  Cache-Control: public, max-age=0, must-revalidate
+
 /*.jpg
   Cache-Control: public, max-age=2592000
 
