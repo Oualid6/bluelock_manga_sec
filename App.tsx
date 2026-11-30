@@ -96,6 +96,10 @@ const App: React.FC = () => {
                   <Route path="/dmca" element={<Navigate to="/en/dmca" replace />} />
                   <Route path="/disclaimer" element={<Navigate to="/en/disclaimer" replace />} />
 
+                  {/* Chapter 371 -> Chapter 370B Redirect */}
+                  <Route path="/chapter/371" element={<Navigate to="/chapter/370b" replace />} />
+                  <Route path="/en/chapter/371" element={<Navigate to="/chapter/370b" replace />} />
+
                   {/* English Chapter Canonical Redirect: /en/chapter/:id -> /chapter/:id */}
                   <Route path="/en/chapter/:chapterId" element={<EnChapterRedirect />} />
 

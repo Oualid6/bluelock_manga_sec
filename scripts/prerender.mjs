@@ -42,7 +42,7 @@ function getChaptersForLang(lang) {
   const list = [];
   if (lang === 'en') {
     list.push({ number: 372, title: 'Blue Lock Chapter 372' });
-    list.push({ number: 371, title: 'Blue Lock Chapter 370B', displayNumber: '370B' });
+    list.push({ number: 370.5, slug: '370b', title: 'Blue Lock Chapter 370B', displayNumber: '370B' });
     list.push({ number: 370, title: 'Blue Lock Chapter 370' });
     list.push({ number: 369, title: 'Blue Lock Chapter 369: Resonance' });
     list.push({ number: 368, title: 'Blue Lock Chapter 368' });
@@ -60,8 +60,9 @@ function getChaptersForLang(lang) {
   return list;
 }
 
-function getChapterUrl(lang, num) {
-  return lang === 'en' ? `/chapter/${num}` : `/${lang}/chapter/${num}`;
+function getChapterUrl(lang, c) {
+  const slug = typeof c === 'object' ? (c.slug || c.id || c.number) : c;
+  return lang === 'en' ? `/chapter/${slug}` : `/${lang}/chapter/${slug}`;
 }
 
 // Render Nav HTML
@@ -212,7 +213,7 @@ function renderHomeContent(lang) {
 
             ${latestChapter ? `
             <div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
-              <a href="${getChapterUrl(lang, latestChapter.number)}" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-lg text-white bg-bb-blue hover:bg-blue-700 shadow-lg shadow-blue-900/20 transition-all hover:scale-105">
+              <a href="${getChapterUrl(lang, latestChapter)}" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-lg text-white bg-bb-blue hover:bg-blue-700 shadow-lg shadow-blue-900/20 transition-all hover:scale-105">
                 ${esc(t.hero.readChapter)} ${latestChapter.number}
               </a>
             </div>` : ''}
@@ -232,7 +233,7 @@ function renderHomeContent(lang) {
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               ${latest12.map(c => `
-                <a href="${getChapterUrl(lang, c.number)}" class="group relative flex flex-col justify-between h-full bg-white dark:bg-[#1a1a1a] rounded-lg border border-gray-200 dark:border-white/10 p-5 hover:border-bb-blue/50 transition-all">
+                <a href="${getChapterUrl(lang, c)}" class="group relative flex flex-col justify-between h-full bg-white dark:bg-[#1a1a1a] rounded-lg border border-gray-200 dark:border-white/10 p-5 hover:border-bb-blue/50 transition-all">
                   <span class="text-xs font-bold text-bb-blue uppercase tracking-wider">${esc(t.home.chapter)} ${c.displayNumber || c.number}</span>
                   <h3 class="text-lg font-bold text-gray-900 dark:text-white leading-tight mt-1 mb-3">${esc(c.title)}</h3>
                   <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">${esc(t.home.readNow)} &rarr;</span>
@@ -319,7 +320,7 @@ function renderMangaListContent(lang) {
           <div class="text-gray-400 font-bold mb-6">${chapters.length} ${esc(t.mangaList.chaptersCount)}</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             ${chapters.map(c => `
-              <a href="${getChapterUrl(lang, c.number)}" class="group relative flex flex-col justify-between h-32 bg-white dark:bg-[#1a1a1a] rounded-xl border border-gray-100 dark:border-white/5 p-5 hover:border-bb-blue/50 transition-all">
+              <a href="${getChapterUrl(lang, c)}" class="group relative flex flex-col justify-between h-32 bg-white dark:bg-[#1a1a1a] rounded-xl border border-gray-100 dark:border-white/5 p-5 hover:border-bb-blue/50 transition-all">
                 <div>
                   <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">${esc(t.mangaList.chapter)} ${c.displayNumber || c.number}</span>
                   <h2 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-bb-blue transition-colors line-clamp-1">${esc(c.title)}</h2>

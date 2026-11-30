@@ -34,11 +34,12 @@ const chapterMeta = {
   368: { lastmod: '2026-11-10', changefreq: 'monthly', priority: '0.9' },
   369: { lastmod: '2026-11-17', changefreq: 'monthly', priority: '0.9' },
   370: { lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.9' },
-  371: { lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.9' },
+  '370b': { lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.9' },
   372: { changefreq: 'weekly', priority: '0.9' }
 };
 
 for (let i = 1; i <= 372; i++) {
+  if (i === 371) continue; // Chapter 371 replaced by Chapter 370B (/chapter/370b)
   // ch 365+: EN only (pages exist in EN, no FR/ES)
   const hasEn = true;
   const hasFr = i <= 342;
@@ -46,6 +47,7 @@ for (let i = 1; i <= 372; i++) {
   if (hasEn || hasFr || hasEs) {
     chapters.push({
       number: i,
+      slug: String(i),
       hasEn,
       hasFr,
       hasEs,
@@ -56,6 +58,7 @@ for (let i = 1; i <= 372; i++) {
 // Sub-chapters
 chapters.push({
   number: 346.2,
+  slug: '346.2',
   hasEn: true,
   hasFr: false,
   hasEs: false,
@@ -63,6 +66,16 @@ chapters.push({
 
 chapters.push({
   number: 364.2,
+  slug: '364.2',
+  hasEn: true,
+  hasFr: false,
+  hasEs: false,
+});
+
+// Chapter 370B
+chapters.push({
+  number: 370.5,
+  slug: '370b',
   hasEn: true,
   hasFr: false,
   hasEs: false,
@@ -104,17 +117,18 @@ for (const page of staticPages) {
 // French:  https://bluelockhub.com/fr/chapter/${num}
 // Spanish: https://bluelockhub.com/es/chapter/${num}
 for (const ch of chapters) {
+  const slug = ch.slug || ch.number;
   // Build available alternates list for this chapter
   const alternates = [];
-  if (ch.hasEn) alternates.push({ lang: 'en', href: `${DOMAIN}/chapter/${ch.number}` });
-  if (ch.hasFr) alternates.push({ lang: 'fr', href: `${DOMAIN}/fr/chapter/${ch.number}` });
-  if (ch.hasEs) alternates.push({ lang: 'es', href: `${DOMAIN}/es/chapter/${ch.number}` });
+  if (ch.hasEn) alternates.push({ lang: 'en', href: `${DOMAIN}/chapter/${slug}` });
+  if (ch.hasFr) alternates.push({ lang: 'fr', href: `${DOMAIN}/fr/chapter/${slug}` });
+  if (ch.hasEs) alternates.push({ lang: 'es', href: `${DOMAIN}/es/chapter/${slug}` });
 
-  const defaultHref = ch.hasEn ? `${DOMAIN}/chapter/${ch.number}` : alternates[0]?.href;
+  const defaultHref = ch.hasEn ? `${DOMAIN}/chapter/${slug}` : alternates[0]?.href;
 
   // Add English entry if available
   if (ch.hasEn) {
-    const loc = `${DOMAIN}/chapter/${ch.number}`;
+    const loc = `${DOMAIN}/chapter/${slug}`;
     xml += `  <url>\n`;
     xml += `    <loc>${xmlEscape(loc)}</loc>\n`;
     for (const alt of alternates) {
@@ -123,7 +137,7 @@ for (const ch of chapters) {
     if (defaultHref) {
       xml += `    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(defaultHref)}" />\n`;
     }
-    const meta = chapterMeta[ch.number];
+    const meta = chapterMeta[slug] || chapterMeta[ch.number];
     if (meta?.lastmod) {
       xml += `    <lastmod>${meta.lastmod}</lastmod>\n`;
     }
@@ -134,7 +148,7 @@ for (const ch of chapters) {
 
   // Add French entry if available
   if (ch.hasFr) {
-    const loc = `${DOMAIN}/fr/chapter/${ch.number}`;
+    const loc = `${DOMAIN}/fr/chapter/${slug}`;
     xml += `  <url>\n`;
     xml += `    <loc>${xmlEscape(loc)}</loc>\n`;
     for (const alt of alternates) {
@@ -150,7 +164,7 @@ for (const ch of chapters) {
 
   // Add Spanish entry if available
   if (ch.hasEs) {
-    const loc = `${DOMAIN}/es/chapter/${ch.number}`;
+    const loc = `${DOMAIN}/es/chapter/${slug}`;
     xml += `  <url>\n`;
     xml += `    <loc>${xmlEscape(loc)}</loc>\n`;
     for (const alt of alternates) {

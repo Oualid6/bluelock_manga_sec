@@ -92,10 +92,10 @@ const chapter370: Chapter = {
   pagesFr: [],
 };
 
-// Chapter 370B — Available (12 pages from MangaFreak, converted from existing Chapter 371 page)
-const chapter371: Chapter = {
-  id: '371',
-  number: 371,
+// Chapter 370B — Available (12 pages from MangaFreak)
+const chapter370b: Chapter = {
+  id: '370b',
+  number: 370.5,
   displayNumber: '370B',
   title: 'Blue Lock Chapter 370B',
   releaseDate: '2026-11-26T00:00:00.000Z',
@@ -143,7 +143,7 @@ const chapter364_2: Chapter = {
   pagesFr: []
 };
 
-export const MOCK_CHAPTERS: Chapter[] = [...integerChapters, chapter346_2, chapter364_2, chapter366, chapter367, chapter368, chapter369, chapter370, chapter371, chapter372]
+export const MOCK_CHAPTERS: Chapter[] = [...integerChapters, chapter346_2, chapter364_2, chapter366, chapter367, chapter368, chapter369, chapter370, chapter370b, chapter372]
   .sort((a, b) => b.number - a.number); // Latest chapters first
 
 export const CHARACTERS: Character[] = [

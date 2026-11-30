@@ -194,7 +194,7 @@ const Home: React.FC = () => {
           {latestChapter && (
             <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
               <Link
-                to={lang === 'en' ? `/chapter/${latestChapter.number}` : `/${lang}/chapter/${latestChapter.number}`}
+                to={lang === 'en' ? `/chapter/${latestChapter.id || latestChapter.number}` : `/${lang}/chapter/${latestChapter.id || latestChapter.number}`}
                 className="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-lg text-white bg-bb-blue hover:bg-blue-700 shadow-lg shadow-blue-900/20 transition-all hover:scale-105"
               >
                 {t.hero.readChapter} {latestChapter.displayNumber || latestChapter.number}
@@ -221,7 +221,7 @@ const Home: React.FC = () => {
             {displayChapters.slice(0, 12).map((chapter) => (
               <Link
                 key={chapter.id}
-                to={lang === 'en' ? `/chapter/${chapter.number}` : `/${lang}/chapter/${chapter.number}`}
+                to={lang === 'en' ? `/chapter/${chapter.id || chapter.number}` : `/${lang}/chapter/${chapter.id || chapter.number}`}
                 className="group relative flex flex-col justify-between h-full bg-white dark:bg-[#1a1a1a] rounded-lg border border-gray-200 dark:border-white/10 p-5 hover:border-bb-blue/50 hover:bg-gray-50 dark:hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-bb-blue/10"
               >
                 <div className="flex flex-col gap-2">

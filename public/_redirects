@@ -10,8 +10,12 @@
 /dmca               /en/dmca              301!
 /disclaimer         /en/disclaimer        301!
 
-# 3. Canonical Chapter Redirect: /en/chapter/* -> /chapter/:splat
+# 3. Chapter 371 -> Chapter 370B Permanent 301 Redirect
+/chapter/371        /chapter/370b         301!
+/en/chapter/371     /chapter/370b         301!
+
+# 4. Canonical Chapter Redirect: /en/chapter/* -> /chapter/:splat
 /en/chapter/*       /chapter/:splat       301!
 
-# 4. SPA Catch-all Fallback
+# 5. SPA Catch-all Fallback
 /*                  /index.html           200

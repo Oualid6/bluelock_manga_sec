@@ -88,12 +88,17 @@ const ChapterReader: React.FC = () => {
     })
     .sort((a, b) => a.number - b.number);
 
-  const currentIndex = availableChapters.findIndex(c => c.number === currentNum || c.id === chapterId);
+  const getChapterPath = (c: Chapter) => {
+    const slug = c.id || c.number;
+    return lang === 'en' ? `/chapter/${slug}` : `/${lang}/chapter/${slug}`;
+  };
+
+  const currentIndex = availableChapters.findIndex(c => c.id === chapter.id || c.number === chapter.number);
   const prevChapter = currentIndex > 0 ? availableChapters[currentIndex - 1] : undefined;
   const nextChapter = (currentIndex >= 0 && currentIndex < availableChapters.length - 1) ? availableChapters[currentIndex + 1] : undefined;
 
-  const prevUrl = prevChapter ? (lang === 'en' ? `/chapter/${prevChapter.number}` : `/${lang}/chapter/${prevChapter.number}`) : undefined;
-  const nextUrl = nextChapter ? (lang === 'en' ? `/chapter/${nextChapter.number}` : `/${lang}/chapter/${nextChapter.number}`) : undefined;
+  const prevUrl = prevChapter ? getChapterPath(prevChapter) : undefined;
+  const nextUrl = nextChapter ? getChapterPath(nextChapter) : undefined;
 
   let displayPages = lang === 'fr' ? (chapter.pagesFr || []) : (lang === 'es' ? (chapter.pagesEs || []) : chapter.pages);
 
@@ -106,18 +111,19 @@ const ChapterReader: React.FC = () => {
 
   // Chapter display numbers / labels
   const chapterNum = chapter.displayNumber || chapter.number;
+  const chapterSlug = chapter.id || chapter.number;
   const prevChapterNum = prevChapter ? (prevChapter.displayNumber || prevChapter.number) : undefined;
   const nextChapterNum = nextChapter ? (nextChapter.displayNumber || nextChapter.number) : undefined;
 
   // Compute hreflang alternates only for languages where this specific chapter actually has pages
   // For coming-soon chapters, point x-default at the English canonical
   const hreflangAlternates = isComingSoon
-    ? [{ lang: 'en', href: `https://bluelockhub.com/chapter/${chapter.number}` }, { lang: 'x-default', href: `https://bluelockhub.com/chapter/${chapter.number}` }]
+    ? [{ lang: 'en', href: `https://bluelockhub.com/chapter/${chapterSlug}` }, { lang: 'x-default', href: `https://bluelockhub.com/chapter/${chapterSlug}` }]
     : [
-        ...(chapter.pages && chapter.pages.length > 0 ? [{ lang: 'en', href: `https://bluelockhub.com/chapter/${chapter.number}` }] : []),
+        ...(chapter.pages && chapter.pages.length > 0 ? [{ lang: 'en', href: `https://bluelockhub.com/chapter/${chapterSlug}` }] : []),
         ...(chapter.pagesFr && chapter.pagesFr.length > 0 ? [{ lang: 'fr', href: `https://bluelockhub.com/fr/chapter/${chapter.number}` }] : []),
         ...(chapter.pagesEs && chapter.pagesEs.length > 0 ? [{ lang: 'es', href: `https://bluelockhub.com/es/chapter/${chapter.number}` }] : []),
-        ...(chapter.pages && chapter.pages.length > 0 ? [{ lang: 'x-default', href: `https://bluelockhub.com/chapter/${chapter.number}` }] : [])
+        ...(chapter.pages && chapter.pages.length > 0 ? [{ lang: 'x-default', href: `https://bluelockhub.com/chapter/${chapterSlug}` }] : [])
       ];
 
   // SEO strings — coming-soon chapters get a dedicated title / description
@@ -139,7 +145,7 @@ const ChapterReader: React.FC = () => {
       <SEOHead
         title={seoTitle}
         description={seoDescription}
-        canonicalUrl={`https://bluelockhub.com${lang === 'en' ? '' : `/${lang}`}/chapter/${chapter.number}`}
+        canonicalUrl={`https://bluelockhub.com${lang === 'en' ? '' : `/${lang}`}/chapter/${chapterSlug}`}
         noindex={shouldNoindex}
         hreflangAlternates={hreflangAlternates}
         schema={isComingSoon

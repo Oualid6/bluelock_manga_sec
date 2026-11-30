@@ -65,7 +65,8 @@ expectedStatic.forEach(url => {
 
 assert(locs.includes('https://bluelockhub.com/chapter/369'), 'Sitemap includes Chapter 369');
 assert(locs.includes('https://bluelockhub.com/chapter/370'), 'Sitemap includes Chapter 370');
-assert(locs.includes('https://bluelockhub.com/chapter/371'), 'Sitemap includes Chapter 371');
+assert(locs.includes('https://bluelockhub.com/chapter/370b'), 'Sitemap includes Chapter 370B (/chapter/370b)');
+assert(!locs.includes('https://bluelockhub.com/chapter/371'), 'Old Chapter 371 removed from sitemap');
 assert(locs.includes('https://bluelockhub.com/chapter/372'), 'Sitemap includes Chapter 372');
 
 // Check canonical English chapter URLs format (must be /chapter/X, not /en/chapter/X)
@@ -104,6 +105,7 @@ legacyRedirects.forEach(([from, to]) => {
   assert(hasRule, `Permanent 301 rule for legacy route ${from} -> ${to}`);
 });
 
+assert(redirectsContent.includes('/chapter/371') && redirectsContent.includes('/chapter/370b') && redirectsContent.includes('301!'), 'Permanent 301 rule for /chapter/371 -> /chapter/370b');
 assert(redirectsContent.includes('/en/chapter/*') && redirectsContent.includes('/chapter/:splat'), 'Canonical redirect rule for /en/chapter/* -> /chapter/:splat 301!');
 assert(redirectsContent.includes('/ ') && redirectsContent.includes('/en') && redirectsContent.includes('301!'), 'Root homepage server 301! redirect: / -> /en');
 assert(/\/\*\s+\/index\.html\s+200/.test(redirectsContent), 'SPA fallback catch-all rule /* /index.html 200 is preserved at end');
@@ -121,8 +123,7 @@ console.log('\n--- TEST SUITE 3: Crawlable Internal Links ---');
 const readerPath = path.join(rootDir, 'pages/ChapterReader.tsx');
 const readerContent = fs.readFileSync(readerPath, 'utf8');
 
-assert(!readerContent.includes('onClick={() => handleNav(prevChapter.number)}'), 'Removed un-crawlable onClick handler for prevChapter button');
-assert(!readerContent.includes('onClick={() => handleNav(nextChapter.number)}'), 'Removed un-crawlable onClick handler for nextChapter button');
+assert(!readerContent.includes('onClick={() => handleNav('), 'Removed un-crawlable onClick handlers for chapter buttons');
 assert(readerContent.includes('<Link') && readerContent.includes('to={prevUrl}'), 'Next/Prev navigation uses accessible <Link to={prevUrl}> component');
 assert(readerContent.includes('<Link') && readerContent.includes('to={nextUrl}'), 'Next/Prev navigation uses accessible <Link to={nextUrl}> component');
 assert(readerContent.includes('availableChapters'), 'Chapter navigation filters to only chapters with real pages for the current language');
