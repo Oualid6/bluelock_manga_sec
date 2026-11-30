@@ -42,7 +42,7 @@ function getChaptersForLang(lang) {
   const list = [];
   if (lang === 'en') {
     list.push({ number: 372, title: 'Blue Lock Chapter 372' });
-    list.push({ number: 371, title: 'Blue Lock Chapter 371' });
+    list.push({ number: 371, title: 'Blue Lock Chapter 370B', displayNumber: '370B' });
     list.push({ number: 370, title: 'Blue Lock Chapter 370' });
     list.push({ number: 369, title: 'Blue Lock Chapter 369: Resonance' });
     list.push({ number: 368, title: 'Blue Lock Chapter 368' });
@@ -233,7 +233,7 @@ function renderHomeContent(lang) {
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               ${latest12.map(c => `
                 <a href="${getChapterUrl(lang, c.number)}" class="group relative flex flex-col justify-between h-full bg-white dark:bg-[#1a1a1a] rounded-lg border border-gray-200 dark:border-white/10 p-5 hover:border-bb-blue/50 transition-all">
-                  <span class="text-xs font-bold text-bb-blue uppercase tracking-wider">${esc(t.home.chapter)} ${c.number}</span>
+                  <span class="text-xs font-bold text-bb-blue uppercase tracking-wider">${esc(t.home.chapter)} ${c.displayNumber || c.number}</span>
                   <h3 class="text-lg font-bold text-gray-900 dark:text-white leading-tight mt-1 mb-3">${esc(c.title)}</h3>
                   <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">${esc(t.home.readNow)} &rarr;</span>
                 </a>
@@ -321,7 +321,7 @@ function renderMangaListContent(lang) {
             ${chapters.map(c => `
               <a href="${getChapterUrl(lang, c.number)}" class="group relative flex flex-col justify-between h-32 bg-white dark:bg-[#1a1a1a] rounded-xl border border-gray-100 dark:border-white/5 p-5 hover:border-bb-blue/50 transition-all">
                 <div>
-                  <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">${esc(t.mangaList.chapter)} ${c.number}</span>
+                  <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">${esc(t.mangaList.chapter)} ${c.displayNumber || c.number}</span>
                   <h2 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-bb-blue transition-colors line-clamp-1">${esc(c.title)}</h2>
                 </div>
                 <div class="text-xs font-bold text-gray-400 group-hover:text-bb-blue transition-colors mt-auto pt-2">${esc(t.mangaList.readNow)} &rarr;</div>

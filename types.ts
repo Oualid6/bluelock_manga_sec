@@ -1,6 +1,7 @@
 export interface Chapter {
   id: string;
   number: number;
+  displayNumber?: string;
   title: string;
   releaseDate: string;
   pages: string[];

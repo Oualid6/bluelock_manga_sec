@@ -197,7 +197,7 @@ const Home: React.FC = () => {
                 to={lang === 'en' ? `/chapter/${latestChapter.number}` : `/${lang}/chapter/${latestChapter.number}`}
                 className="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-lg text-white bg-bb-blue hover:bg-blue-700 shadow-lg shadow-blue-900/20 transition-all hover:scale-105"
               >
-                {t.hero.readChapter} {latestChapter.number}
+                {t.hero.readChapter} {latestChapter.displayNumber || latestChapter.number}
               </Link>
             </div>
           )}
@@ -226,7 +226,7 @@ const Home: React.FC = () => {
               >
                 <div className="flex flex-col gap-2">
                   <span className="text-xs font-bold text-bb-blue uppercase tracking-wider">
-                    {t.home.chapter} {chapter.number}
+                    {t.home.chapter} {chapter.displayNumber || chapter.number}
                   </span>
                   <h3 className="text-lg font-bold text-gray-900 dark:text-white leading-tight group-hover:text-bb-blue transition-colors line-clamp-2">
                     {chapter.title}

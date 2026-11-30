@@ -92,13 +92,16 @@ const chapter370: Chapter = {
   pagesFr: [],
 };
 
-// Chapter 371 — Coming Soon (no pages yet)
+// Chapter 370B — Available (12 pages from MangaFreak, converted from existing Chapter 371 page)
 const chapter371: Chapter = {
   id: '371',
   number: 371,
-  title: 'Blue Lock Chapter 371',
-  releaseDate: '2026-11-27T00:00:00.000Z',
-  pages: [],
+  displayNumber: '370B',
+  title: 'Blue Lock Chapter 370B',
+  releaseDate: '2026-11-26T00:00:00.000Z',
+  pages: Array.from({ length: 12 }, (_, p) =>
+    `https://images.mangafreak.me/mangas/blue_lock/blue_lock_370b/blue_lock_370b_${p + 1}.jpg`
+  ),
   pagesEs: [],
   pagesFr: [],
 };

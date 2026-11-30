@@ -33,8 +33,8 @@ const chapterMeta = {
   367: { lastmod: '2026-11-03', changefreq: 'monthly', priority: '0.9' },
   368: { lastmod: '2026-11-10', changefreq: 'monthly', priority: '0.9' },
   369: { lastmod: '2026-11-17', changefreq: 'monthly', priority: '0.9' },
-  370: { lastmod: '2026-11-20', changefreq: 'weekly', priority: '0.9' },
-  371: { changefreq: 'weekly', priority: '0.9' },
+  370: { lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.9' },
+  371: { lastmod: '2026-11-26', changefreq: 'weekly', priority: '0.9' },
   372: { changefreq: 'weekly', priority: '0.9' }
 };
 

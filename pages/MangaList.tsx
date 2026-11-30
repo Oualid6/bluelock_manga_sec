@@ -99,7 +99,7 @@ const MangaList: React.FC = () => {
 
               <div className="relative z-10">
                 <div className="flex justify-between items-start mb-2">
-                  <span className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">{t.mangaList.chapter} {chapter.number}</span>
+                  <span className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">{t.mangaList.chapter} {chapter.displayNumber || chapter.number}</span>
                   <span className="text-[10px] font-mono text-gray-300 dark:text-gray-600 bg-gray-100 dark:bg-white/5 px-2 py-0.5 rounded">
                     {chapter.releaseDate && !isNaN(new Date(chapter.releaseDate).getTime())
                       ? new Date(chapter.releaseDate).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })

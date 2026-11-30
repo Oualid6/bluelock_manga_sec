@@ -25,14 +25,14 @@ const ChapterReader: React.FC = () => {
   useEffect(() => {
     setLoading(true);
     setTimeout(() => {
-      const found = chapters.find(c => c.number === currentNum);
+      const found = chapters.find(c => c.id === chapterId || (c.displayNumber && c.displayNumber.toLowerCase() === (chapterId || '').toLowerCase())) || chapters.find(c => c.number === currentNum);
       if (found) {
         setChapter(found);
       }
       setLoading(false);
       window.scrollTo(0, 0);
     }, 500);
-  }, [currentNum, chapters]);
+  }, [chapterId, currentNum, chapters]);
 
   // Hide controls on scroll down, show on scroll up
   const lastScrollY = useRef(0);
@@ -88,7 +88,7 @@ const ChapterReader: React.FC = () => {
     })
     .sort((a, b) => a.number - b.number);
 
-  const currentIndex = availableChapters.findIndex(c => c.number === currentNum);
+  const currentIndex = availableChapters.findIndex(c => c.number === currentNum || c.id === chapterId);
   const prevChapter = currentIndex > 0 ? availableChapters[currentIndex - 1] : undefined;
   const nextChapter = (currentIndex >= 0 && currentIndex < availableChapters.length - 1) ? availableChapters[currentIndex + 1] : undefined;
 
@@ -104,6 +104,11 @@ const ChapterReader: React.FC = () => {
   // Genuine coming-soon pages (ch. 366+) are always indexable
   const shouldNoindex = !isComingSoon && displayPages.length === 0;
 
+  // Chapter display numbers / labels
+  const chapterNum = chapter.displayNumber || chapter.number;
+  const prevChapterNum = prevChapter ? (prevChapter.displayNumber || prevChapter.number) : undefined;
+  const nextChapterNum = nextChapter ? (nextChapter.displayNumber || nextChapter.number) : undefined;
+
   // Compute hreflang alternates only for languages where this specific chapter actually has pages
   // For coming-soon chapters, point x-default at the English canonical
   const hreflangAlternates = isComingSoon
@@ -116,13 +121,18 @@ const ChapterReader: React.FC = () => {
       ];
 
   // SEO strings — coming-soon chapters get a dedicated title / description
+  const chapterSubtitle = chapter.title && chapter.title.includes(':')
+    ? chapter.title.split(':').slice(1).join(':').trim()
+    : '';
+
+  // SEO strings
   const seoTitle = isComingSoon
-    ? `Blue Lock ${t.reader.chapter} ${chapter.number} – Coming Soon`
-    : `Blue Lock ${t.reader.chapter} ${chapter.number}${chapter.title ? `: ${chapter.title.replace('Chapter', t.reader.chapter)}` : ''} - Read Online`;
+    ? `Blue Lock ${t.reader.chapter} ${chapterNum} – Coming Soon`
+    : `Blue Lock ${t.reader.chapter} ${chapterNum}${chapterSubtitle ? `: ${chapterSubtitle}` : ''} - Read Online`;
 
   const seoDescription = isComingSoon
-    ? `Blue Lock ${t.reader.chapter} ${chapter.number} is coming soon! This chapter page is being prepared, and the latest updates will be available here as soon as the chapter is released. Stay tuned and check back soon!`
-    : `Read Blue Lock Manga ${t.reader.chapter} ${chapter.number}${chapter.title ? `: ${chapter.title.replace('Chapter', t.reader.chapter)}` : ''} online in high quality free. Official English scans available.`;
+    ? `Blue Lock ${t.reader.chapter} ${chapterNum} is coming soon! This chapter page is being prepared, and the latest updates will be available here as soon as the chapter is released. Stay tuned and check back soon!`
+    : `Read Blue Lock Manga ${t.reader.chapter} ${chapterNum}${chapterSubtitle ? `: ${chapterSubtitle}` : ''} online in high quality free. Official English scans available.`;
 
   return (
     <div className="bg-gray-100 dark:bg-[#121212] min-h-screen flex flex-col" style={{ paddingBottom: '60px' }}>
@@ -153,7 +163,7 @@ const ChapterReader: React.FC = () => {
                   {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": `${t.reader.chapter} ${chapter.number} – Coming Soon`
+                    "name": `${t.reader.chapter} ${chapterNum} – Coming Soon`
                   }
                 ]
               }
@@ -162,7 +172,7 @@ const ChapterReader: React.FC = () => {
               {
                 "@context": "https://schema.org",
                 "@type": "Article",
-                "headline": `Blue Lock ${t.reader.chapter} ${chapter.number}${chapter.title ? `: ${chapter.title.replace('Chapter', t.reader.chapter)}` : ''}`,
+                "headline": `Blue Lock ${t.reader.chapter} ${chapterNum}${chapterSubtitle ? `: ${chapterSubtitle}` : ''}`,
                 "image": displayPages[0] || "",
                 "datePublished": chapter.releaseDate,
                 "author": {
@@ -189,7 +199,7 @@ const ChapterReader: React.FC = () => {
                   {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": `${t.reader.chapter} ${chapter.number}`
+                    "name": `${t.reader.chapter} ${chapterNum}`
                   }
                 ]
               }
@@ -211,11 +221,11 @@ const ChapterReader: React.FC = () => {
               <span className="text-[10px] md:text-xs text-bb-blue font-bold uppercase tracking-wider hidden sm:block">Reading</span>
               {isComingSoon ? (
                 <span className="font-bold text-sm md:text-lg dark:text-white whitespace-nowrap">
-                  Ch. {chapter.number}
+                  Ch. {chapterNum}
                 </span>
               ) : (
                 <h1 className="font-bold text-sm md:text-lg dark:text-white whitespace-nowrap">
-                  Ch. {chapter.number}
+                  Ch. {chapterNum}
                 </h1>
               )}
             </div>
@@ -248,7 +258,7 @@ const ChapterReader: React.FC = () => {
                 <Link
                   to={prevUrl}
                   className="p-1.5 md:p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md dark:text-white transition-colors block"
-                  title={`${t.reader.prev} ${t.reader.chapter} ${prevChapter.number}`}
+                  title={`${t.reader.prev} ${t.reader.chapter} ${prevChapterNum}`}
                 >
                   <ChevronLeft size={22} className="md:w-6 md:h-6" />
                 </Link>
@@ -261,7 +271,7 @@ const ChapterReader: React.FC = () => {
                 <Link
                   to={nextUrl}
                   className="p-1.5 md:p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md dark:text-white transition-colors block"
-                  title={`${t.reader.next} ${t.reader.chapter} ${nextChapter.number}`}
+                  title={`${t.reader.next} ${t.reader.chapter} ${nextChapterNum}`}
                 >
                   <ChevronRight size={22} className="md:w-6 md:h-6" />
                 </Link>
@@ -284,11 +294,11 @@ const ChapterReader: React.FC = () => {
               {isComingSoon ? (
                 <>
                   <h1 className="text-xl md:text-2xl font-heading font-bold text-bb-blue mb-2 text-center">
-                    Blue Lock {t.reader.chapter} {chapter.number}
+                    Blue Lock {t.reader.chapter} {chapterNum}
                   </h1>
                   <h2 className="text-2xl font-heading font-bold text-gray-900 dark:text-white mb-4">Coming Soon</h2>
                   <p className="text-gray-600 dark:text-gray-400 mb-6">
-                    Blue Lock {t.reader.chapter} {chapter.number} is coming soon! This chapter page is being prepared, and the latest updates will be available here as soon as the chapter is released. Stay tuned and check back soon!
+                    Blue Lock {t.reader.chapter} {chapterNum} is coming soon! This chapter page is being prepared, and the latest updates will be available here as soon as the chapter is released. Stay tuned and check back soon!
                   </p>
                 </>
               ) : (
@@ -324,7 +334,7 @@ const ChapterReader: React.FC = () => {
                     className="flex items-center justify-center gap-2 px-6 py-3 bg-bb-blue/10 hover:bg-bb-blue/20 text-bb-blue font-bold rounded-lg transition-all border border-bb-blue/20"
                   >
                     <ChevronLeft size={18} />
-                    {t.reader.chapter} {prevChapter.number}
+                    {t.reader.chapter} {prevChapterNum}
                   </Link>
                 )}
                 <button
@@ -342,8 +352,8 @@ const ChapterReader: React.FC = () => {
               <React.Fragment key={idx}>
                 <img
                   src={pageUrl}
-                  alt={`Blue Lock Chapter ${chapter.number} Page ${idx + 1}`}
-                  title={`Blue Lock Chapter ${chapter.number} - Page ${idx + 1}`}
+                  alt={`Blue Lock Chapter ${chapterNum} Page ${idx + 1}`}
+                  title={`Blue Lock Chapter ${chapterNum} - Page ${idx + 1}`}
                   width="800"
                   height="1200"
                   className="w-full h-auto block bg-gray-100 dark:bg-gray-900 mx-auto transition-opacity duration-500 opacity-0"
@@ -374,8 +384,8 @@ const ChapterReader: React.FC = () => {
                 <div className="w-full h-full flex-shrink-0 snap-center flex items-center justify-center p-2 relative cursor-pointer">
                   <img
                     src={pageUrl}
-                    alt={`Blue Lock Chapter ${chapter.number} Page ${idx + 1}`}
-                    title={`Blue Lock Chapter ${chapter.number} - Page ${idx + 1}`}
+                    alt={`Blue Lock Chapter ${chapterNum} Page ${idx + 1}`}
+                    title={`Blue Lock Chapter ${chapterNum} - Page ${idx + 1}`}
                     width="800"
                     height="1200"
                     className="max-h-full max-w-full object-contain shadow-2xl bg-gray-900 mx-auto transition-opacity duration-500 opacity-0"
@@ -412,7 +422,7 @@ const ChapterReader: React.FC = () => {
 
           <div className="flex items-center gap-4 text-gray-400 dark:text-gray-500">
             <div className="h-px w-12 bg-gray-300 dark:bg-gray-800"></div>
-            <span className="uppercase tracking-[0.2em] text-xs font-bold">{t.reader.endOfChapter} {chapter.number}</span>
+            <span className="uppercase tracking-[0.2em] text-xs font-bold">{t.reader.endOfChapter} {chapterNum}</span>
             <div className="h-px w-12 bg-gray-300 dark:bg-gray-800"></div>
           </div>
 
@@ -425,7 +435,7 @@ const ChapterReader: React.FC = () => {
                 <div className="relative z-10 flex items-center justify-between">
                   <div>
                     <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1">{t.reader.prev}</span>
-                    <span className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-bb-blue transition-colors">{t.reader.chapter} {prevChapter.number}</span>
+                    <span className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-bb-blue transition-colors">{t.reader.chapter} {prevChapterNum}</span>
                   </div>
                   <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center group-hover:bg-bb-blue group-hover:text-white transition-all">
                     <ChevronLeft size={20} />
@@ -443,7 +453,7 @@ const ChapterReader: React.FC = () => {
                 <div className="relative z-10 flex items-center justify-between flex-row-reverse">
                   <div>
                     <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1">{t.reader.next}</span>
-                    <span className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-bb-blue transition-colors">{t.reader.chapter} {nextChapter.number}</span>
+                    <span className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-bb-blue transition-colors">{t.reader.chapter} {nextChapterNum}</span>
                   </div>
                   <div className="w-10 h-10 rounded-full bg-bb-blue/10 text-bb-blue flex items-center justify-center group-hover:bg-bb-blue group-hover:text-white transition-all">
                     <ChevronRight size={20} />
@@ -466,10 +476,10 @@ const ChapterReader: React.FC = () => {
         <div className="max-w-4xl mx-auto text-center">
           <h3 className="text-bb-blue font-bold uppercase tracking-widest mb-4 text-xs">Blue Lock Manga</h3>
           <p className="text-gray-500 text-sm leading-relaxed max-w-2xl mx-auto">
-            You are reading <strong className="text-gray-400">Blue Lock {t.reader.chapter} {chapter.number}</strong> in English high quality.
+            You are reading <strong className="text-gray-400">Blue Lock {t.reader.chapter} {chapterNum}</strong> in English high quality.
             Read Blue Lock Manga Online.
             <br className="hidden sm:block" />
-            Keywords: Blue Lock {t.reader.chapter} {chapter.number}, Read Blue Lock {t.reader.chapter} {chapter.number}, Yoichi Isagi, Meguru Bachira, Weekly Shonen Magazine, Sports Manga, Thriller.
+            Keywords: Blue Lock {t.reader.chapter} {chapterNum}, Read Blue Lock {t.reader.chapter} {chapterNum}, Yoichi Isagi, Meguru Bachira, Weekly Shonen Magazine, Sports Manga, Thriller.
           </p>
         </div>
       </div>
